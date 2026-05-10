@@ -1,0 +1,250 @@
+{
+  "meta": {
+    "generado": "2026-05-09",
+    "fuente": "bd_dengue.csv | EDA_dengue_1.ipynb | ML_dengue.ipynb",
+    "descripcion": "Resumen estático de los notebooks de dengue para evitar re-ejecución en despliegue",
+    "nota_metricas": "Tarea de clasificación binaria — no aplican MAE/RMSE/R². Las métricas reportadas son las estándar para clasificación: ROC-AUC, F1, PR-AUC, Precision, Recall, Accuracy."
+  },
+
+  "dataset": {
+    "archivo": "bd_dengue.csv",
+    "separador": ";",
+    "encoding": "latin1",
+    "filas_raw": 53792,
+    "filas_vacias": 51088,
+    "casos_reales": 2704,
+    "columnas": 43,
+    "periodo": {
+      "inicio": "2022-01-02",
+      "fin": "2022-12-12"
+    }
+  },
+
+  "demografia": {
+    "edad": {
+      "media": 24.5,
+      "mediana": 19,
+      "std": 20.3,
+      "q1": 9,
+      "q3": 36,
+      "min": 0,
+      "max": 98
+    },
+    "sexo": {
+      "M": 1403,
+      "F": 1301,
+      "pct_M": 51.9,
+      "pct_F": 48.1
+    },
+    "hospitalizados": {
+      "n": 914,
+      "pct": 33.8
+    },
+    "estrato_distribucion": {
+      "1": 366,
+      "2": 1043,
+      "3": 754,
+      "4": 199,
+      "5": 82,
+      "6": 28,
+      "SD_o_vacio": 232
+    },
+    "top5_comunas": {
+      "SD": 271,
+      "11": 202,
+      "21": 201,
+      "6": 191,
+      "10": 182
+    }
+  },
+
+  "clasificacion_target": {
+    "Sin signos de alarma": {
+      "n": 1731,
+      "pct": 64.0,
+      "label_ml": 0
+    },
+    "Con signos de alarma": {
+      "n": 971,
+      "pct": 35.9,
+      "label_ml": 1
+    },
+    "NA": {
+      "n": 2,
+      "pct": 0.1
+    },
+    "desbalance_ratio_0_1": 1.7827
+  },
+
+  "prevalencia_sintomas_pct": {
+    "fiebre": 99.9,
+    "malgias": 80.6,
+    "cefalea": 77.9,
+    "artralgia": 62.0,
+    "dolor_retro_ocular": 32.9,
+    "erupcion": 23.6,
+    "dolor_abdominal": 19.9,
+    "vomito": 15.4,
+    "diarrea": 12.5,
+    "caida_plaquetas": 12.3,
+    "somnolencia": 2.1,
+    "hem_mucosa": 2.1,
+    "hipotension": 1.6,
+    "hepatomegalia": 1.5,
+    "aum_hemato": 1.1,
+    "acumulacion_liquidos": 0.7,
+    "hipotermia": 0.1,
+    "extravasacion": 0.0,
+    "hemorragia": 0.0,
+    "choque": 0.0,
+    "daño_organo": 0.0
+  },
+
+  "sintomas_por_clasificacion": {
+    "Con signos de alarma": {
+      "n_sintomas_media": 5.68,
+      "n_sintomas_std": 1.43,
+      "n_sintomas_mediana": 5.0,
+      "n_sintomas_min": 4,
+      "n_sintomas_max": 12
+    },
+    "Sin signos de alarma": {
+      "n_sintomas_media": 3.78,
+      "n_sintomas_std": 0.90,
+      "n_sintomas_mediana": 4.0,
+      "n_sintomas_min": 3,
+      "n_sintomas_max": 6
+    }
+  },
+
+  "demora_diagnostica_dias": {
+    "n_validos": 2693,
+    "media": 3.7,
+    "mediana": 3,
+    "std": 2.6,
+    "min": 0,
+    "max": 28,
+    "q1": 2,
+    "q3": 5,
+    "nota": "Días entre inicio de síntomas y consulta médica, truncados a 30 días"
+  },
+
+  "ml": {
+    "target": "clasificacion_final (binario: 1=Con signos de alarma, 0=Sin signos de alarma)",
+    "n_total": 2704,
+    "n_train": 2161,
+    "n_test": 541,
+    "test_size": 0.20,
+    "random_state": 24,
+    "validacion_cruzada": "StratifiedKFold(n_splits=5)",
+    "metrica_optimizacion": "roc_auc",
+
+    "features": {
+      "total": 15,
+      "numericas": ["edad", "demora_dias", "n_sintomas", "estrato_num"],
+      "sintomas_basicos": ["fiebre", "cefalea", "dolor_retro_ocular", "malgias", "artralgia", "erupcion", "diarrea"],
+      "binarias_demograficas": ["sexo_bin", "afrodescendiente"],
+      "dummies_seg_social": ["seg_Otro", "seg_Subsidiado"],
+      "excluidas_por_data_leakage": ["dolor_abdominal", "vomito", "somnolencia", "hipotension", "hepatomegalia", "hem_mucosa", "hipotermia", "aum_hemato", "caida_plaquetas", "acumulacion_liquidos"]
+    },
+
+    "preprocesamiento": {
+      "numericas": "SimpleImputer(median) + StandardScaler",
+      "binarias": "SimpleImputer(most_frequent)"
+    },
+
+    "resultados_test": {
+      "LightGBM": {
+        "roc_auc": 0.754,
+        "f1": 0.6082,
+        "pr_auc": 0.73,
+        "recall": 0.5722,
+        "precision": 0.6491,
+        "accuracy": 0.74,
+        "f1_macro": 0.70,
+        "cv_best_score": 0.7305,
+        "ranking": 1
+      },
+      "XGBoost": {
+        "roc_auc": 0.7536,
+        "f1": 0.5824,
+        "pr_auc": 0.7282,
+        "recall": 0.5464,
+        "precision": 0.6235,
+        "cv_best_score": 0.7438,
+        "ranking": 2
+      },
+      "Random Forest": {
+        "roc_auc": 0.7434,
+        "f1": 0.5494,
+        "pr_auc": 0.7184,
+        "recall": 0.4588,
+        "precision": 0.6846,
+        "cv_best_score": 0.7441,
+        "ranking": 3
+      },
+      "Decision Tree": {
+        "roc_auc": 0.7249,
+        "f1": 0.5435,
+        "pr_auc": 0.6691,
+        "recall": 0.5309,
+        "precision": 0.5568,
+        "cv_best_score": 0.7242,
+        "ranking": 4
+      },
+      "SVM": {
+        "roc_auc": 0.7161,
+        "f1": 0.5436,
+        "pr_auc": 0.6971,
+        "recall": 0.4175,
+        "precision": 0.7788,
+        "cv_best_score": 0.7311,
+        "ranking": 5
+      },
+      "Logistic Regression": {
+        "roc_auc": 0.7055,
+        "f1": 0.5436,
+        "pr_auc": 0.6907,
+        "recall": 0.4175,
+        "precision": 0.7788,
+        "cv_best_score": 0.7154,
+        "ranking": 6
+      }
+    },
+
+    "mejor_modelo": {
+      "nombre": "LightGBM",
+      "motivo": "Mayor ROC-AUC en test set (0.754) y mayor F1 (0.6082) entre todos los modelos evaluados",
+      "hiperparametros": {
+        "class_weight": "balanced",
+        "colsample_bytree": 0.5146,
+        "learning_rate": 0.02616,
+        "max_depth": 15,
+        "min_child_samples": 30,
+        "n_estimators": 208,
+        "num_leaves": 147,
+        "reg_alpha": 1.2974,
+        "reg_lambda": 1.7508,
+        "subsample": 0.7992
+      },
+      "reporte_por_clase": {
+        "Sin alarma (0)": {
+          "precision": 0.78,
+          "recall": 0.83,
+          "f1": 0.80,
+          "support": 347
+        },
+        "Con alarma (1)": {
+          "precision": 0.65,
+          "recall": 0.57,
+          "f1": 0.61,
+          "support": 194
+        },
+        "accuracy_global": 0.74,
+        "macro_avg_f1": 0.70,
+        "weighted_avg_f1": 0.73
+      },
+      "interpretacion": "El modelo identifica correctamente el 57% de los casos Con signos de alarma (recall=0.57). El techo de rendimiento es inherente al conjunto de features: síntomas básicos solos tienen poder predictivo limitado sobre los signos de alarma OMS."
+    }
+  }
+}
