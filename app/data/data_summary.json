@@ -3,7 +3,7 @@
     "generado": "2026-05-09",
     "fuente": "bd_dengue.csv | EDA_dengue_1.ipynb | ML_dengue.ipynb",
     "descripcion": "Resumen estático de los notebooks de dengue para evitar re-ejecución en despliegue",
-    "nota_metricas": "Tarea de clasificación binaria — no aplican MAE/RMSE/R². Las métricas reportadas son las estándar para clasificación: ROC-AUC, F1, PR-AUC, Precision, Recall, Accuracy."
+    "nota_metricas": "Tarea de clasificación binaria — no aplican MAE/RMSE/R². Las métricas reportadas son las estándar para clasificación: ROC-AUC, F1, Precisión, Recall, Accuracy."
   },
 
   "dataset": {
@@ -157,7 +157,6 @@
       "LightGBM": {
         "roc_auc": 0.754,
         "f1": 0.6082,
-        "pr_auc": 0.73,
         "recall": 0.5722,
         "precision": 0.6491,
         "accuracy": 0.74,
@@ -168,7 +167,6 @@
       "XGBoost": {
         "roc_auc": 0.7536,
         "f1": 0.5824,
-        "pr_auc": 0.7282,
         "recall": 0.5464,
         "precision": 0.6235,
         "cv_best_score": 0.7438,
@@ -177,7 +175,6 @@
       "Random Forest": {
         "roc_auc": 0.7434,
         "f1": 0.5494,
-        "pr_auc": 0.7184,
         "recall": 0.4588,
         "precision": 0.6846,
         "cv_best_score": 0.7441,
@@ -186,7 +183,6 @@
       "Decision Tree": {
         "roc_auc": 0.7249,
         "f1": 0.5435,
-        "pr_auc": 0.6691,
         "recall": 0.5309,
         "precision": 0.5568,
         "cv_best_score": 0.7242,
@@ -195,7 +191,6 @@
       "SVM": {
         "roc_auc": 0.7161,
         "f1": 0.5436,
-        "pr_auc": 0.6971,
         "recall": 0.4175,
         "precision": 0.7788,
         "cv_best_score": 0.7311,
@@ -204,7 +199,6 @@
       "Logistic Regression": {
         "roc_auc": 0.7055,
         "f1": 0.5436,
-        "pr_auc": 0.6907,
         "recall": 0.4175,
         "precision": 0.7788,
         "cv_best_score": 0.7154,

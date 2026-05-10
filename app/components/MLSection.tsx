@@ -19,12 +19,12 @@ import {
 
 // ── Data ──────────────────────────────────────────────────────────────────
 const modelResults = [
-  { name: 'LightGBM', rocAuc: 0.754, f1: 0.608, prAuc: 0.730, recall: 0.572, winner: true },
-  { name: 'XGBoost', rocAuc: 0.7536, f1: 0.582, prAuc: 0.728, recall: 0.546, winner: false },
-  { name: 'Random Forest', rocAuc: 0.743, f1: 0.549, prAuc: 0.718, recall: 0.459, winner: false },
-  { name: 'Decision Tree', rocAuc: 0.725, f1: 0.544, prAuc: 0.669, recall: 0.531, winner: false },
-  { name: 'SVM', rocAuc: 0.716, f1: 0.544, prAuc: 0.697, recall: 0.418, winner: false },
-  { name: 'Log. Regression', rocAuc: 0.706, f1: 0.544, prAuc: 0.691, recall: 0.418, winner: false },
+  { name: 'LightGBM', rocAuc: 0.754, f1: 0.608, precision: 0.649, recall: 0.572, winner: true },
+  { name: 'XGBoost', rocAuc: 0.7536, f1: 0.582, precision: 0.624, recall: 0.546, winner: false },
+  { name: 'Random Forest', rocAuc: 0.743, f1: 0.549, precision: 0.685, recall: 0.459, winner: false },
+  { name: 'Decision Tree', rocAuc: 0.725, f1: 0.544, precision: 0.557, recall: 0.531, winner: false },
+  { name: 'SVM', rocAuc: 0.716, f1: 0.544, precision: 0.779, recall: 0.418, winner: false },
+  { name: 'Log. Regression', rocAuc: 0.706, f1: 0.544, precision: 0.779, recall: 0.418, winner: false },
 ];
 
 const confusionData = [
@@ -39,7 +39,7 @@ const gaugeData = [{ name: 'AUC', value: 75.4, fill: '#10b981' }];
 const winnerMetrics = [
   { label: 'ROC-AUC', value: 0.754, pct: 75.4, color: 'bg-emerald-500', desc: 'Capacidad discriminativa global' },
   { label: 'F1-Score', value: 0.608, pct: 60.8, color: 'bg-sky-500', desc: 'Balance precisión/recall (clase 1)' },
-  { label: 'PR-AUC', value: 0.730, pct: 73.0, color: 'bg-violet-500', desc: 'Área bajo curva Precision-Recall' },
+  { label: 'Precisión', value: 0.649, pct: 64.9, color: 'bg-violet-500', desc: 'Precisión de la clase positiva (con alarma)' },
   { label: 'Recall', value: 0.572, pct: 57.2, color: 'bg-amber-500', desc: 'Detección de casos con alarma' },
 ];
 
@@ -179,7 +179,7 @@ export default function MLSection() {
               </div>
               <div className="grid grid-cols-2 gap-2 mt-4 w-full">
                 {[
-                  { k: 'F1', v: '0.608' }, { k: 'PR-AUC', v: '0.730' },
+                  { k: 'F1', v: '0.608' }, { k: 'Precisión', v: '0.649' },
                   { k: 'Recall', v: '57.2%' }, { k: 'Accuracy', v: '74.0%' },
                 ].map((m) => (
                   <div key={m.k} className="bg-white/10 rounded-xl px-3 py-2.5 text-center">
